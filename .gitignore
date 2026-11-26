@@ -7,3 +7,5 @@ FoodIsland_DBT/.venv_dbt_machine2/
 airflow/.env
 airflow/logs/
 airflow/dags/
+ai/.env
+.venv_foodisland/
