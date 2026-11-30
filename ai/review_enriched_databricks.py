@@ -1,7 +1,6 @@
 import os
-
-from databricks import sql
 from dotenv import load_dotenv
+from foodisland_utils import *
 
 # -----------------------------------------------------------------------------
 # Chargement des variables d'environnement
@@ -9,25 +8,10 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Nombre maximum d'avis à enrichir à chaque exécution
-SAMPLE_N = int(os.getenv("SAMPLE_N", 10))
+SAMPLE_N = int(os.getenv("SAMPLE_N", 0))
 
 # Modèle Foundation Model Databricks utilisé
 MODEL = "databricks-meta-llama-3-3-70b-instruct"
-
-
-# -----------------------------------------------------------------------------
-# Connexion au SQL Warehouse Databricks
-# -----------------------------------------------------------------------------
-def get_connection():
-
-    print("Connexion à Databricks...")
-
-    return sql.connect(
-        server_hostname=os.getenv("DATABRICKS_HOST"),
-        http_path=os.getenv("DATABRICKS_HTTP_PATH"),
-        token=os.getenv("DATABRICKS_TOKEN")
-    )
-
 
 # -----------------------------------------------------------------------------
 # Création du schéma AI et de la table cible
