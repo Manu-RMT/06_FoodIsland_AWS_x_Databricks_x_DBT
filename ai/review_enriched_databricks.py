@@ -14,35 +14,6 @@ SAMPLE_N = int(os.getenv("SAMPLE_N", 0))
 MODEL = "databricks-meta-llama-3-3-70b-instruct"
 
 # -----------------------------------------------------------------------------
-# Création du schéma AI et de la table cible
-# -----------------------------------------------------------------------------
-def create_output_table(cursor):
-
-    print("Vérification du schéma AI...")
-
-    cursor.execute("""
-    CREATE SCHEMA IF NOT EXISTS workspace.ai
-    """)
-
-    print("Vérification de la table foodisland_enriched_reviews...")
-
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS workspace.ai.foodisland_enriched_reviews
-    (
-        review_id STRING,
-        sentiment_label STRING,
-        sentiment_score DOUBLE,
-        topic STRING,
-        key_issues STRING,
-        model STRING,
-        enriched_at TIMESTAMP
-    )
-    """)
-
-    print("Table prête.")
-
-
-# -----------------------------------------------------------------------------
 # Exécution principale
 # -----------------------------------------------------------------------------
 def main():
