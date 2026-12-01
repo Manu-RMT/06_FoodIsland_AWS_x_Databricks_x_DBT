@@ -1,8 +1,19 @@
 import os
 import json
 import requests
+import sys
 
+from pathlib import Path
 from dotenv import load_dotenv
+
+# =====================================================
+# CHEMINS
+# =====================================================
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# permet de trouver foodisland_utils.py
+sys.path.append(str(BASE_DIR))
 
 from foodisland_utils import *
 

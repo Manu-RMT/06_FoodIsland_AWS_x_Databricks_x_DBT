@@ -1,8 +1,21 @@
 import os
-import json
 import google.generativeai as genai
-from databricks import sql
 from dotenv import load_dotenv
+
+import sys
+from pathlib import Path
+from dotenv import load_dotenv
+from foodisland_utils import *
+
+# =====================================================
+# CHEMINS
+# =====================================================
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# permet de trouver foodisland_utils.py
+sys.path.append(str(BASE_DIR))
+
 from foodisland_utils import *
 
 # -----------------------------------------------------------------------------

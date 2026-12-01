@@ -35,7 +35,7 @@ load_dotenv(dotenv_path=ENV_FILE)
 # IMPORTS PROJET
 # =====================================================
 
-from foodisland_utils import get_connection, read_reviews_from_databricks
+from foodisland_utils import  read_reviews_from_databricks
 
 # =====================================================
 # CONFIGURATION
