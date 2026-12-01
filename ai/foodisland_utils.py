@@ -1,6 +1,8 @@
 import os
 from databricks import sql
 import json
+import pandas as pd
+
 
 # -----------------------------------------------------------------------------
 # Connexion au SQL Warehouse Databricks
@@ -12,7 +14,7 @@ def get_connection():
     return sql.connect(
         server_hostname=os.getenv("DATABRICKS_HOST"),
         http_path=os.getenv("DATABRICKS_HTTP_PATH"),
-        token=os.getenv("DATABRICKS_TOKEN")
+        access_token=os.getenv("DATABRICKS_TOKEN")
     )
 
 
@@ -169,3 +171,33 @@ def save_review(cursor, result):
             str(result["model"])
         )
     )
+
+
+# =====================================================
+# DATABRICKS
+# =====================================================
+
+def read_reviews_from_databricks(NEW_REVIEWS):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = f"""
+        SELECT review_id, city, rating, comment
+        FROM workspace.`02_silver`.foodisland_slv_reviews
+        WHERE comment is not null or comment <> ''
+        LIMIT {NEW_REVIEWS}
+    """
+    cursor.execute(query)
+    rows = cursor.fetchall()
+    columns = [col[0] for col in cursor.description]
+
+    df = pd.DataFrame(rows, columns=columns)
+
+    cursor.close()
+    conn.close()
+
+    df.columns = [col.lower() for col in df.columns]
+    return df
+
+
+
