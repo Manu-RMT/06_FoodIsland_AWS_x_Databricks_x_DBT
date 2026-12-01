@@ -1,16 +1,41 @@
 import os
 import time
 import html
+import sys
 
 import numpy as np
 import pandas as pd
 import streamlit as st
 
+from pathlib import Path
 from google import genai
 from google.genai import types, errors
 from dotenv import load_dotenv
 
-from foodisland_utils import get_connection
+# =====================================================
+# CHEMINS
+# =====================================================
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# permet de trouver foodisland_utils.py
+sys.path.append(str(BASE_DIR))
+
+# =====================================================
+# .ENV
+# =====================================================
+
+ENV_FILE = BASE_DIR / ".env"
+
+print(f"Chargement du fichier : {ENV_FILE}")
+
+load_dotenv(dotenv_path=ENV_FILE)
+
+# =====================================================
+# IMPORTS PROJET
+# =====================================================
+
+from foodisland_utils import get_connection, read_reviews_from_databricks
 
 # =====================================================
 # CONFIGURATION
@@ -23,7 +48,13 @@ CHAT_MODEL = "gemini-3.7-flash"   # vérifie le nom avec client.models.list()
 NEW_REVIEWS = 500
 DEFAULT_TOP_K = 5
 BATCH_SIZE = 90                        # sous la limite de 100 requêtes/min (tier gratuit)
-CACHE_FILE = "review_embeddings.parquet"
+AI_PROVIDER = "gemini"
+
+CACHE_FILE = (
+    f"review_embeddings_"
+    f"{AI_PROVIDER}_"
+    f"{EMBEDDING_MODEL.replace(':', '_')}.parquet"
+)
 
 EXAMPLE_QUESTIONS = [
     "Quelles sont les plaintes les plus fréquentes sur la livraison ?",
@@ -34,10 +65,10 @@ EXAMPLE_QUESTIONS = [
 
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-# for model in client.models.list():
-#     print(model.name)
+for model in client.models.list():
+    print(model.name)
 
-# exit()
+exit()
 
 # set_page_config doit être la première commande Streamlit
 st.set_page_config(
@@ -112,30 +143,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# =====================================================
-# DATABRICKS
-# =====================================================
 
-def read_reviews_from_databricks():
-    conn = get_connection()
-    cursor = conn.cursor()
-
-    query = f"""
-        SELECT review_id, city, rating, comment
-        FROM workspace.`02_silver`.foodisland_slv_reviews
-        TABLESAMPLE ({NEW_REVIEWS} ROWS)
-    """
-    cursor.execute(query)
-    rows = cursor.fetchall()
-    columns = [col[0] for col in cursor.description]
-
-    df = pd.DataFrame(rows, columns=columns)
-
-    cursor.close()
-    conn.close()
-
-    df.columns = [col.lower() for col in df.columns]
-    return df
 
 # =====================================================
 # GEMINI EMBEDDINGS (par lots + retry sur 429)

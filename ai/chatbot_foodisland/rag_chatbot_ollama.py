@@ -34,7 +34,7 @@ load_dotenv(dotenv_path=ENV_FILE)
 # IMPORTS PROJET
 # =====================================================
 
-from foodisland_utils import get_connection
+from foodisland_utils import get_connection, read_reviews_from_databricks
 # =====================================================
 # CONFIGURATION
 # =====================================================
@@ -175,32 +175,6 @@ if missing:
     st.stop()
 
 # =====================================================
-# DATABRICKS
-# =====================================================
-
-def read_reviews_from_databricks():
-    conn = get_connection()
-    cursor = conn.cursor()
-
-    query = f"""
-        SELECT review_id, city, rating, comment
-        FROM workspace.`02_silver`.foodisland_slv_reviews
-        WHERE comment is not null or comment <> ''
-        LIMIT {NEW_REVIEWS}
-    """
-    cursor.execute(query)
-    rows = cursor.fetchall()
-    columns = [col[0] for col in cursor.description]
-
-    df = pd.DataFrame(rows, columns=columns)
-
-    cursor.close()
-    conn.close()
-
-    df.columns = [col.lower() for col in df.columns]
-    return df
-
-# =====================================================
 # EMBEDDINGS (Ollama, local : pas de quota)
 # =====================================================
 
@@ -223,7 +197,7 @@ def load_reviews():
     if os.path.exists(CACHE_FILE):
         return pd.read_parquet(CACHE_FILE)
 
-    df = read_reviews_from_databricks()
+    df = read_reviews_from_databricks(NEW_REVIEWS)
 
     df["comment"] = df["comment"].fillna("").astype(str)
     df = df[df["comment"].str.strip() != ""].reset_index(drop=True)
