@@ -13,6 +13,8 @@ load_dotenv(PROJECT_ROOT / ".env")
 # python run_dbt.py run
 # python run_dbt.py test
 # python run_dbt.py build
+# python run_dbt.py run --select 02_silver
+# python run_dbt.py run --select dim_fdi_restaurants
 
 dbt_args = sys.argv[1:]
 

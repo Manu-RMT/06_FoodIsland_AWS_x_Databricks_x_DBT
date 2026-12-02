@@ -32,14 +32,7 @@ load_dotenv(ENV_FILE)
 # IMPORTS FUNCTIONS
 # =====================================================
 
-from foodisland_utils import read_reviews_from_databricks
-
-# =====================================================
-# IMPORTS FUNCTIONS
-# =====================================================
-
-from foodisland_utils import get_system_prompt_query_sql, run_query_on_databricks
-
+from foodisland_utils_streamlit import run_query_on_databricks,get_system_prompt_query_sql
 
 MODEL = "llama3.2:latest"
 

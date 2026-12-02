@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: ai
+    database: workspace
+    schema: AI
+    description: "LLM-enriched tables produced by files in ai/review_enriched/ (Databricks & Ollama & Gemini)."
+    tables:
+      - name: foodisland_enriched_reviews
+        description: "Per-review sentiment + topic + key issue from the LLM."
