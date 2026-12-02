@@ -2,21 +2,31 @@ import os
 import sys
 from pathlib import Path
 from dotenv import load_dotenv
-from foodisland_utils import *
 
 # =====================================================
 # CHEMINS
 # =====================================================
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 # permet de trouver foodisland_utils.py
-sys.path.append(str(BASE_DIR))
+sys.path.append(str(PROJECT_ROOT / "ai"))
 
-# -----------------------------------------------------------------------------
-# Chargement des variables d'environnement
-# -----------------------------------------------------------------------------
-load_dotenv()
+# =====================================================
+# .ENV
+# =====================================================
+
+ENV_FILE = PROJECT_ROOT / ".env"
+
+print(f"Chargement du fichier : {ENV_FILE}")
+
+load_dotenv(ENV_FILE)
+
+# =====================================================
+# IMPORTS FUNCTIONS
+# =====================================================
+
+from foodisland_utils import *
 
 # Nombre maximum d'avis à enrichir à chaque exécution
 SAMPLE_N = int(os.getenv("SAMPLE_N", 0))
