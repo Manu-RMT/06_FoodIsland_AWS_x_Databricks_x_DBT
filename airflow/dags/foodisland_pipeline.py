@@ -16,7 +16,7 @@ with DAG(
 ) as dag:
 
     # ==========================================================
-    # Bronze
+    # Bronze (RAW)
     # ==========================================================
 
     bronze_pipeline = DatabricksRunNowOperator(
@@ -86,6 +86,29 @@ with DAG(
     )
 
     # ==========================================================
+    # Enrichissement des reviews avec Databricks et Ollama
+    # ==========================================================
+    enrich_reviews_with_databricks = BashOperator(
+        task_id="enrich_reviews_with_databricks",
+        bash_command=f"python /opt/airflow/ai/review_enriched/review_enriched_databricks.py"
+    )
+
+    enrich_reviews_with_ollama = BashOperator(
+        task_id="enrich_reviews_with_ollama",
+        bash_command=f"python /opt/airflow/ai/review_enriched/review_enriched_ollama.py"
+    )
+
+    dbt_build_ai = BashOperator(
+        task_id="dbt_build_ai",
+        bash_command="""
+        cd /opt/airflow/dbt/foodisland_project &&
+        dbt build \
+            --select tag:ia \
+            --profiles-dir /opt/airflow/.dbt
+        """
+    )
+
+    # ==========================================================
     # Pipeline
     # ==========================================================
 
@@ -95,11 +118,13 @@ with DAG(
         >> dbt_test_silver
         >> dbt_gold
         >> dbt_test_gold
+        >> enrich_reviews_with_databricks
+        >> enrich_reviews_with_ollama
+        >> dbt_build_ai
     )
 
 
-
-        # ==========================================================
+    # ==========================================================
     # Alternative possible avec dbt build
     # ==========================================================
     #

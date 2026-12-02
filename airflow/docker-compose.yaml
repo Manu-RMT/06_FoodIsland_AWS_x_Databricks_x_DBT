@@ -22,9 +22,6 @@ x-airflow-common: &airflow-common
     DATABRICKS_HTTP_PATH: ${DATABRICKS_HTTP_PATH}
     DATABRICKS_TOKEN: ${DATABRICKS_TOKEN}
 
-    # OpenAI
-    OPENAI_API_KEY: ${OPENAI_API_KEY}
-    SAMPLE_N: ${SAMPLE_N:-5}
 
   volumes:
     - ./dags:/opt/airflow/dags

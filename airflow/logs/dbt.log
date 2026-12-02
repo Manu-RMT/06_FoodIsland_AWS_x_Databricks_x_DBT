@@ -76,3 +76,19 @@ AttributeError: 'types.SimpleNamespace' object has no attribute 'file_format'. D
 [0m13:42:02.203582 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73db1934ce30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73db18fe1340>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73daf8a85670>]}
 [0m13:42:02.206681 [debug] [MainThread]: Flushing usage events
 [0m13:42:02.857424 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m13:41:38.160944 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73a4eae74bf0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73a4eb0c7470>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73a4eb27ef00>]}
+
+
+============================== 13:41:38.191447 | 00ac6000-57d8-4ec9-b68a-e1096ce67f74 ==============================
+[0m13:41:38.191447 [info ] [MainThread]: Running with dbt=1.10.2
+[0m13:41:38.195181 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/opt/airflow/.dbt', 'fail_fast': 'False', 'warn_error': 'None', 'log_path': 'logs', 'version_check': 'True', 'debug': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'invocation_command': 'dbt run --select mart_reviews_insights --profiles-dir /opt/airflow/.dbt', 'introspect': 'True', 'target_path': 'None', 'log_format': 'default', 'send_anonymous_usage_stats': 'True'}
+[0m13:41:38.198624 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /opt/airflow/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m13:41:38.204728 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.13922504, "process_in_blocks": "216", "process_kernel_time": 0.279099, "process_mem_max_rss": "107340", "process_out_blocks": "0", "process_user_time": 1.830092}
+[0m13:41:38.206571 [debug] [MainThread]: Command `dbt run` failed at 13:41:38.206403 after 0.14 seconds
+[0m13:41:38.208006 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73a4eb6c3a40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73a4eb1af8f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73a4ea643aa0>]}
+[0m13:41:38.211875 [debug] [MainThread]: Flushing usage events
+[0m13:41:38.759314 [debug] [MainThread]: An error was encountered while trying to flush usage events
