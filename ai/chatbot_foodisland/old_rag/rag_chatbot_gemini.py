@@ -35,7 +35,7 @@ load_dotenv(ENV_FILE)
 # IMPORTS FUNCTIONS
 # =====================================================
 
-from foodisland_utils import *
+from foodisland_utils import read_reviews_from_databricks
 
 # =====================================================
 # CONFIGURATION
