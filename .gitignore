@@ -4,6 +4,7 @@ FoodIsland_DBT/logs/
 FoodIsland_DBT/.venv_dbt/
 FoodIsland_DBT/.venv_dbt_machine2/
 .env
+!.env.example
 airflow/.env
 airflow/logs/
 airflow/dags/
