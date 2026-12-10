@@ -18,7 +18,9 @@ Les données arrivent dans un data lake S3 puis dans Databricks, où dbt les tra
  
 ## Architecture
  
-<img width="1700" height="840" alt="architecture" src="https://github.com/user-attachments/assets/5c309d4e-32f7-417e-85b9-cfd6dd364c07" />
+<!-- <img width="1700" height="840" alt="architecture" src="https://github.com/user-attachments/assets/5c309d4e-32f7-417e-85b9-cfd6dd364c07" /> */ -->
+
+<img width="1700" height="840" alt="architecture" src="https://github.com/user-attachments/assets/8baea580-0da0-46f8-85d4-22ed09b760d2" />
 
  ## Ce qui est construit
  
