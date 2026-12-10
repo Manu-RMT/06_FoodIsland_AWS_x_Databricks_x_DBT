@@ -24,12 +24,21 @@ x-airflow-common: &airflow-common
 
 
   volumes:
+    # Fichier .env Airflow
+    - ./.env:/opt/airflow/.env:ro
+
+    # Airflow
     - ./dags:/opt/airflow/dags
     - ./logs:/opt/airflow/logs
     - ./plugins:/opt/airflow/plugins
+
+    # dbt
     - ../FoodIsland_DBT:/opt/airflow/dbt
     - ../.dbt:/opt/airflow/.dbt
+
+    # Intelligence artificielle
     - ../ai:/opt/airflow/ai
+    
 
   depends_on:
     postgres:
