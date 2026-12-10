@@ -14,7 +14,7 @@ foodisland_project:
 
       threads: 4
 
-      file_format: delta
+      table_format: delta
 
 
       

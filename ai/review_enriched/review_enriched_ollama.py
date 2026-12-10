@@ -26,29 +26,42 @@ print(f"Chargement du fichier : {ENV_FILE}")
 load_dotenv(ENV_FILE)
 
 # =====================================================
+# CONFIGURATION
+# =====================================================
+
+SAMPLE_N = int(os.getenv("SAMPLE_N", 1))
+print(f"SAMPLE_N : {SAMPLE_N}")
+
+MODEL = os.getenv(
+    "OLLAMA_MODEL",
+    "llama3.2:latest"
+)
+
+OLLAMA_HOST = os.getenv(
+    "OLLAMA_HOST",
+    "http://host.docker.internal:11434"
+)
+
+OLLAMA_URL = f"{OLLAMA_HOST}/api/generate"
+
+print(f"OLLAMA_HOST : {OLLAMA_HOST}")
+print(f"OLLAMA_MODEL : {MODEL}")
+
+# =====================================================
 # IMPORTS FUNCTIONS
 # =====================================================
 
 from foodisland_utils import *
-
-SAMPLE_N = int(
-    os.getenv("SAMPLE_N", 2)
-)
-
-MODEL = "llama3.2:latest"
-
-OLLAMA_URL = "http://localhost:11434/api/generate"
 
 # ==========================================================
 # TEST OLLAMA
 # ==========================================================
 
 def check_ollama():
-
     try:
 
         response = requests.get(
-            "http://localhost:11434/api/tags",
+            f"{OLLAMA_HOST}/api/tags",
             timeout=10
         )
 
@@ -65,7 +78,6 @@ def check_ollama():
             print(f" - {model}")
 
         if MODEL not in models:
-
             raise Exception(
                 f"Le modèle '{MODEL}' n'est pas installé.\n"
                 f"Installe-le avec : ollama pull {MODEL}"
@@ -100,17 +112,17 @@ Review:
 Expected JSON format:
 
 {{
-  "sentiment_label": "positive|negative|neutral",
-  "sentiment_score": 0.0,
-  "topic": "...",
-  "key_issues": "..."
+ "sentiment_label": "positive|negative|neutral",
+ "sentiment_score": 0.0,
+ "topic": "...",
+ "key_issues": "..."
 }}
 
 Rules:
 
-- sentiment_score between 0 and 1
-- no explanation
-- valid JSON only
+sentiment_score between 0 and 1
+no explanation
+valid JSON only
 """
 
     response = requests.post(
@@ -204,6 +216,9 @@ def main():
         print("FOODISLAND - ENRICHISSEMENT IA OLLAMA")
         print("=" * 80)
 
+        print(f"Serveur Ollama : {OLLAMA_HOST}")
+        print(f"Modèle utilisé : {MODEL}")
+
         check_ollama()
 
         conn = get_connection()
@@ -219,18 +234,12 @@ def main():
 
         if len(reviews) == 0:
 
-            print(
-                "\nAucune review à enrichir."
-            )
+            print("\nAucune review à enrichir.")
 
             return
 
         print(
             f"\nNombre de reviews à traiter : {len(reviews)}"
-        )
-
-        print(
-            f"Modèle utilisé : {MODEL}"
         )
 
         for review_id, comment in reviews:
@@ -245,18 +254,10 @@ def main():
 
                 result = {
                     "review_id": review_id,
-                    "sentiment_label": labels[
-                        "sentiment_label"
-                    ],
-                    "sentiment_score": labels[
-                        "sentiment_score"
-                    ],
-                    "topic": labels[
-                        "topic"
-                    ],
-                    "key_issues": labels[
-                        "key_issues"
-                    ],
+                    "sentiment_label": labels["sentiment_label"],
+                    "sentiment_score": labels["sentiment_score"],
+                    "topic": labels["topic"],
+                    "key_issues": labels["key_issues"],
                     "model": MODEL
                 }
 
@@ -300,6 +301,10 @@ def main():
         print("=" * 80)
 
         print(e)
+
+        # IMPORTANT :
+        # Airflow doit voir un code de retour != 0
+        sys.exit(1)
 
     finally:
 

@@ -33,7 +33,7 @@ models:
     columns:
       - name : customer_id
         tests : [unique, not_null]
-  - name : foodisland_slv_reviews
+  - name : foodisland_silv_reviews
     columns:
       - name : review_id
         tests : [unique, not_null]

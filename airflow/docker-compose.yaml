@@ -25,7 +25,7 @@ x-airflow-common: &airflow-common
 
   volumes:
     # Fichier .env Airflow
-    - ./.env:/opt/airflow/.env:ro
+    - ../.env:/opt/airflow/.env:ro
 
     # Airflow
     - ./dags:/opt/airflow/dags
