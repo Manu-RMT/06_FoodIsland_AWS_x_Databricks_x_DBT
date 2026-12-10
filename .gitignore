@@ -1,12 +1,65 @@
+# =====================================================
+# VARIABLES D'ENVIRONNEMENT ET SECRETS
+# =====================================================
+
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# =====================================================
+# DBT
+# =====================================================
+
 FoodIsland_DBT/target/
 FoodIsland_DBT/dbt_packages/
 FoodIsland_DBT/logs/
+
 FoodIsland_DBT/.venv_dbt/
 FoodIsland_DBT/.venv_dbt_machine2/
-.env
-!.env.example
-airflow/.env
+
+# =====================================================
+# AIRFLOW
+# =====================================================
+
+# Logs Airflow
 airflow/logs/
-airflow/dags/
-ai/.env
+
+# Fichiers temporaires
+airflow/airflow.db
+airflow/airflow.cfg
+airflow/webserver_config.py
+
+# IMPORTANT :
+# Ne pas ignorer airflow/dags/
+# Les DAGs doivent être versionnés sur GitHub.
+
+# =====================================================
+# PYTHON
+# =====================================================
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Environnements virtuels
+.venv/
+venv/
 .venv_foodisland/
+
+# =====================================================
+# FICHIERS TEMPORAIRES
+# =====================================================
+
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# =====================================================
+# IDE
+# =====================================================
+
+.vscode/
+.idea/
