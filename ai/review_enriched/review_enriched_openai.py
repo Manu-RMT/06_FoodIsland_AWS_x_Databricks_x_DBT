@@ -235,7 +235,7 @@ def main():
     for result in results:
         save_review(cursor, result)
 
-    print("Traitement terminé.")
+    print("Traitement OpenAI terminé.")
 
     cursor.close()
     connection.close()
