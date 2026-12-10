@@ -1,13 +1,30 @@
 import os
 import json
+import sys
 from openai import OpenAI
 from databricks import sql
 from dotenv import load_dotenv
+from pathlib import Path
 
-# -----------------------------------------------------------------------------
-# Chargement des variables d'environnement (.env)
-# -----------------------------------------------------------------------------
-load_dotenv()
+
+# =====================================================
+# CHEMINS
+# =====================================================
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+# permet de trouver foodisland_utils.py
+sys.path.append(str(PROJECT_ROOT / "ai"))
+
+# =====================================================
+# .ENV
+# =====================================================
+
+ENV_FILE = PROJECT_ROOT / ".env"
+
+print(f"Chargement du fichier : {ENV_FILE}")
+
+load_dotenv(ENV_FILE)
 
 # -----------------------------------------------------------------------------
 # Paramètres IA
@@ -157,47 +174,6 @@ def classify_review(review):
 
 
 # -----------------------------------------------------------------------------
-# Sauvegarde d'un avis enrichi
-# -----------------------------------------------------------------------------
-def save_review(cursor, result):
-
-    insert_sql = """
-    INSERT INTO workspace.ai.foodisland_enriched_reviews
-    (
-        review_id,
-        sentiment_label,
-        sentiment_score,
-        topic,
-        key_issues,
-        model,
-        enriched_at
-    )
-    VALUES
-    (
-        ?,
-        ?,
-        ?,
-        ?,
-        ?,
-        ?,
-        current_timestamp()
-    )
-    """
-
-    cursor.execute(
-        insert_sql,
-        (
-            str(result["review_id"]),
-            str(result["sentiment_label"]),
-            float(result["sentiment_score"]),
-            str(result["topic"]),
-            str(result["key_issues"]),
-            str(result["model"])
-        )
-    )
-
-
-# -----------------------------------------------------------------------------
 # Programme principal
 # -----------------------------------------------------------------------------
 def main():
@@ -251,7 +227,7 @@ def main():
 
     # Insertion ligne par ligne
     for result in results:
-        save_enriched_review(cursor, result)
+        save_review(cursor, result)
 
     print("Traitement terminé.")
 

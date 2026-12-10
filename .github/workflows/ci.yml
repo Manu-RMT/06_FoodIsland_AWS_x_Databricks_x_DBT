@@ -47,7 +47,9 @@ jobs:
           for path in airflow/dags airflow/ai ai; do
             if [ -d "$path" ]; then paths+=("$path"); fi
           done
-          ruff check "${paths[@]}" --select E4,E7,E9,F63,F7,F82
+          ruff check "${paths[@]}" \
+          --select E4,E7,E9,F63,F7,F82 \
+          --ignore E402
 
   dbt-validation:
     name: Verification dbt hors connexion
